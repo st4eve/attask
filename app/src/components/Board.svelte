@@ -11,8 +11,9 @@
      *   statuses: column names, left to right.
      *   items: the cards; each goes in the column matching its status.
      *   start: the column to show first on a phone (centred); changing it moves there again.
+     *   empty: the muted text an empty column shows.
      */
-    let { statuses, items, start }: { statuses: string[]; items: BoardItem[]; start: string } = $props();
+    let { statuses, items, start, empty = "nothing here" }: { statuses: string[]; items: BoardItem[]; start: string; empty?: string } = $props();
 
     let boardEl: HTMLDivElement;
     // the column the dragged card is over, to highlight it
@@ -63,6 +64,8 @@
             <div class="cards">
                 {#each cards as item (item.id)}
                     <Card {item} />
+                {:else}
+                    <p class="empty">{empty}</p>
                 {/each}
             </div>
         </section>
@@ -106,14 +109,16 @@
         flex-direction: column;
         gap: 0.5rem;
     }
+    .empty {
+        margin: 0;
+        color: var(--muted);
+    }
 
     /* phone: one column at a time, swipe sideways */
     @media (max-width: 768px) {
         .board {
             grid-auto-columns: 100%;
             gap: 0.75rem;
-            /* the board reaches to the bottom of the screen, so a swipe works anywhere below the title */
-            min-height: calc(100dvh - 11rem);
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             margin: 0 -1.5rem;

@@ -18,7 +18,7 @@
     {/if}
 {/if}
 {#if project}
-    <Board statuses={["Backlog", "To do", "In progress", "Waiting"]} items={tasksOf(board.items, ref)} {start} />
+    <Board statuses={["Backlog", "To do", "In progress", "Waiting"]} items={tasksOf(board.items, ref)} {start} empty="no tasks" />
 {:else if board.items.length > 0}
     <p>no project {ref}</p>
 {/if}

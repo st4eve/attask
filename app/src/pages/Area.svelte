@@ -15,7 +15,7 @@
 </script>
 
 {#if areaSummary(name)}<p class="summary">{areaSummary(name)}</p>{/if}
-<Board statuses={["Backlog", "In progress", "Waiting"]} items={projectsIn(board.items, name)} start="In progress" />
+<Board statuses={["Backlog", "In progress", "Waiting"]} items={projectsIn(board.items, name)} start="In progress" empty="no projects" />
 {#if flat.length}
     <h3>tasks</h3>
     <ul class="flat">
